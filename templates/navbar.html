@@ -1,0 +1,17 @@
+<div class="navbar">
+    <b>Notes App</b>
+    <div>
+        {% if session.get("user_id") %}
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            {% if request.path == '/login' %}
+                <a href="/register">Register</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        {% endif %}
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </div>
+</div>

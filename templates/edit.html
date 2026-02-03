@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Note</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    <div class="card">
+        <h2>Edit Note</h2>
+        <form method="POST">
+            <input name="title" value="{{ note.title }}" required>
+            <textarea name="content" required>{{ note.content }}</textarea>
+            <button>Update</button>
+        </form>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+</body>
+</html>

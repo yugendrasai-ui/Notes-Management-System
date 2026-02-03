@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    <div class="card">
+        <h2>Dashboard</h2>
+
+        <form method="POST" action="/addnote">
+            <input name="title" placeholder="Title" required>
+            <textarea name="content" placeholder="Content" required></textarea>
+            <button>Add Note</button>
+        </form>
+
+        <hr>
+
+        {% for n in notes %}
+            <p>
+                <b>{{ n.title }}</b>
+                <a href="/view/{{ n.id }}">View</a>
+            </p>
+        {% endfor %}
+    </div>
+</div>
+
+{% include 'footer.html' %}
+</body>
+</html>

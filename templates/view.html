@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Note</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    <div class="card">
+        <h2>{{ note.title }}</h2>
+        <p>{{ note.content }}</p>
+
+        <a href="/edit/{{ note.id }}"><button>Edit</button></a>
+        <a href="/delete/{{ note.id }}" onclick="return confirm('Delete this note?')">
+            <button style="background:red;">Delete</button>
+        </a>
+
+        <br><br>
+        <a href="/dashboard">⬅ Back to Dashboard</a>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+</body>
+</html>
